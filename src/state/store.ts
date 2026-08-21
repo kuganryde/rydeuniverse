@@ -10,6 +10,8 @@ interface State {
   hovered: number | null;
   playing: boolean;
   speed: number;
+  audioOn: boolean;
+  audioBlocked: boolean;
   set: (p: Partial<State>) => void;
   setManual: (i: number | null) => void;
   setPlaying: (p: boolean) => void;
@@ -23,6 +25,8 @@ export const useStore = create<State>((set, get) => ({
   hovered: null,
   playing: true,
   speed: 1,
+  audioOn: false,
+  audioBlocked: false,
   set: (p) => set(p),
 
   setManual: (i) => {

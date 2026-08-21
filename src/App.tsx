@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { initExperience, playIntro } from "./anim/animations";
+import { initAudioAutoplay } from "./anim/audio";
 import { useStore } from "./state/store";
 import HUD from "./components/HUD";
 import { IntroOverlay, JourneyOverlays, ManualPanel } from "./components/Overlays";
@@ -19,6 +20,7 @@ export default function App() {
   useEffect(() => {
     if (!rootRef.current) return;
     const ctx = initExperience(rootRef.current);
+    initAudioAutoplay();
     return () => ctx.revert();
   }, []);
 

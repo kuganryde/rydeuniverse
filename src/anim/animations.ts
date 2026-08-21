@@ -4,6 +4,7 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { bus, QUALITY } from "../state/bus";
 import { useStore } from "../state/store";
 import { TECHS } from "../data/techs";
+import { startAudio } from "./audio";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
@@ -24,6 +25,7 @@ export function enterUniverse(immediate = false) {
   entered = true;
   document.documentElement.classList.remove("scroll-lock");
   useStore.getState().set({ entered: true });
+  startAudio();
 
   introTl?.kill();
   gsap.to("[data-intro-root]", {

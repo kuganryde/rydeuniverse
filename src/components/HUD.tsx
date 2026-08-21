@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useStore } from "../state/store";
 import { goToPlanet } from "../anim/animations";
+import { toggleAudio } from "../anim/audio";
 import { TECHS } from "../data/techs";
 
 const SPEEDS = [0.5, 1, 2];
@@ -26,6 +27,8 @@ export default function HUD() {
   const hovered = useStore((s) => s.hovered);
   const playing = useStore((s) => s.playing);
   const speed = useStore((s) => s.speed);
+  const audioOn = useStore((s) => s.audioOn);
+  const audioBlocked = useStore((s) => s.audioBlocked);
   const rootRef = useRef<HTMLDivElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
   const { setManual, setPlaying, setSpeed } = useStore.getState();
@@ -121,6 +124,38 @@ export default function HUD() {
           </div>
         </div>
       </div>
+
+      {/* bottom-left ambient audio toggle */}
+      {!audioBlocked && (
+        <div data-hud-item className="absolute bottom-5 left-5 md:bottom-7 md:left-8 pointer-events-auto">
+          <button
+            onClick={toggleAudio}
+            aria-label={audioOn ? "Mute ambient audio" : "Play ambient audio"}
+            className={`holo-panel clip-corner-sm px-3 py-2 flex items-center gap-2.5 transition-colors duration-200 ${
+              audioOn ? "text-cy" : "text-faint hover:text-dim"
+            }`}
+          >
+            <span className="flex items-end gap-[3px] h-[16px]" aria-hidden>
+              {audioOn ? (
+                <span className="eq">
+                  <i style={{ height: 16 }} />
+                  <i style={{ height: 16, animationDelay: "0.18s" }} />
+                  <i style={{ height: 16, animationDelay: "0.36s" }} />
+                </span>
+              ) : (
+                <>
+                  <span className="inline-block w-[3px] h-[5px] bg-current opacity-60" />
+                  <span className="inline-block w-[3px] h-[9px] bg-current opacity-60" />
+                  <span className="inline-block w-[3px] h-[13px] bg-current opacity-60" />
+                </>
+              )}
+            </span>
+            <span className="text-[9px] tracking-[0.32em]">
+              AMBIENT AUDIO // {audioOn ? "ON" : "OFF"}
+            </span>
+          </button>
+        </div>
+      )}
 
       {/* bottom-right simulation controls */}
       <div data-hud-item className="absolute bottom-5 right-5 md:bottom-7 md:right-8 pointer-events-auto">
